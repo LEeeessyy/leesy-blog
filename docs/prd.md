@@ -1,8 +1,8 @@
 # Leesy Blog — Product Requirements Document
 
-- 버전: v0.5
+- 버전: v0.6
 - 작성일: 2026-12-15
-- 상태: 기획 초안 (메인 카피 및 Category Accent Colors 및 Journal 분류 확정)
+- 상태: 기획 초안 (메인 카피, Art Book, Journal 분류 및 Works–Case Study 연결 확정)
 - 관련 문서: [Design-system.md](./Design-system.md)
 
 ## 1. 제품 개요
@@ -31,7 +31,7 @@ Leesy Blog는 UX/UI 디자이너의 전문성과 개인 창작, 일상에 대한
 
 | 타깃 | 방문 목적 | 주요 흐름 |
 |---|---|---|
-| 채용 담당자 | 역할, 기여도, 문제 해결 역량 확인 | Home → Works 상세 → About → Contact |
+| 채용 담당자 | 역할, 기여도, 문제 해결 역량 확인 | Home → Works 상세 → Related Case Studies(선택) → About → Contact |
 | 디자이너·실무자·학생 | 디자인 인사이트와 학습 과정 탐색 | Journal → 글 상세 → 관련 Works/Journal |
 | 크리에이터·일반 방문자 | 취향, 전시 및 창작물 탐색 | Journal → Insight 상세 → 관련 콘텐츠/SNS |
 | 운영자 | 작업 및 글을 꾸준히 관리 | 인증된 관리 방식 → 작성·수정 → 미리보기/공개 |
@@ -56,7 +56,7 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, About. Footer: 연락�
 
 | 유형 | 기준 | 하위 카테고리 |
 |---|---|---|
-| Works | 내가 만든 것 — 결과물과 제작 과정 | UX/UI, Side Project, Creative |
+| Works | 내가 만든 것 — 시각적 결과물 중심 | UX/UI, Side Project, Creative |
 | Journal | 내가 경험하고 생각하고 배운 것 — 글·사진·짧은 기록 | Reflection, Insight, Study |
 
 예: 전시 사진과 짧은 관람 기록 및 경험의 해석은 Journal의 Insight, 직접 제작한 전시도록은 Works로 분류한다. 하나의 경험을 중복 작성하지 않아도 된다. Archive는 초기 MVP에서 제외하고 필요성이 확인될 때 재검토한다.
@@ -82,9 +82,11 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, About. Footer: 연락�
 - 카테고리 필터: All / UX/UI / Side Project / Creative.
 - 기본 정렬 제안: 최신 공개순, 메인 선정 순서는 별도 관리.
 - Grid/List 전환은 P1. 리스트에는 번호·제목·분류·연도를 표시한다.
-- 상세 템플릿: Overview → Background → Problem → Research → Approach → Outcome → Reflection → Next.
-- Overview에는 프로젝트 기간, 역할, 기여도와 개요를 포함한다. 성과 수치는 근거가 있는 것만 사용하며 미검증 성과는 구분한다. 창작물에는 해당하지 않는 리서치 항목을 강제하지 않는다.
-- 상세 하단에 목록 복귀, 다음 프로젝트, 관련 글(P1), 연락 경로를 제공한다.
+- 상세는 Behance에서 영감을 받은 웹 기반 Showcase 방식으로, 이미지·목업·영상·UI 및 짧은 설명을 훑어보기 쉽게 제공한다. 구체적인 레이아웃은 후속 디자인에서 확정하며 긴 통이미지 대신 개별 반응형 미디어 및 텍스트 블록을 사용한다.
+- 프로젝트명, 소개, 역할·기여도, 기간(확인 가능한 경우), 해결한 문제, 주요 결과 및 상태를 요약한다. 실제 결과물·성과는 확인된 자료만 사용하며 진행 중/미검증 상태를 명시한다.
+- 심층 리서치·설계 근거·검증·회고는 Journal / Study의 Case Study로 분리한다. Project 자체만 읽어도 핵심 내용을 이해할 수 있어야 한다.
+- Related Case Studies는 공개된 관련 글이 있는 경우 표시하며 하나의 프로젝트에 여러 글을 연결할 수 있다. 글에서 프로젝트로 돌아가는 링크를 제공한다. 관련 글이 없으면 영역을 숨긴다. 모든 프로젝트에 Case Study를 강제하지 않는다.
+- 목록 복귀, 다음 프로젝트 및 연락 경로를 제공한다.
 
 ### 5.3 Journal
 
@@ -92,20 +94,20 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, About. Footer: 연락�
 - 소개: 생각하고, 경험하고, 배우는 과정의 기록.
 - Reflection: 개인적이고 내밀한 고민, 감정, 관계, 직업적 정체성, 가치관을 정립해가는 과정. 답을 찾지 못한 질문도 기록한다.
 - Insight: 오프라인 경험, 강연, 워크숍, 전시회, 커뮤니티 활동 후기와 그 경험에서 얻은 발견·깨달음·아쉬움·반면교사. 칸새 만화 동아리 활동 전반 후기는 Insight로 분류한다.
-- Study: 성남 AI 캠프, AI 산업 이노베이션 등 교육 프로그램과 스터디, 실습, 학습 내용 및 적용 경험.
-- 분류 기준은 소재가 아니라 글의 주된 목적이다. 경험의 사진·자료·짧은 기록과 해석은 Insight, 의도적 학습은 Study, 내면과 가치관의 탐구는 Reflection, 직접 만든 결과물은 Works로 분류한다.
+- Study: 성남 AI 캠프, AI 산업 이노베이션 등 교육 프로그램과 스터디, 실습, 학습 내용 및 적용 경험, 실무·개인 프로젝트의 리서치·실험·문제 해결·검증 과정(Case Study). Case Study는 별도 메뉴/필터가 아닌 Study 콘텐츠 형식이다.
+- 분류 기준은 소재가 아니라 글의 주된 목적이다. 경험의 사진·자료·짧은 기록과 해석은 Insight, 의도적 학습과 특정 프로젝트의 탐구·문제 해결 과정은 Study, 내면과 가치관의 탐구는 Reflection, 직접 만든 결과물은 Works로 분류한다.
 - 세 카테고리는 모두 Journal의 동백색 계열을 유지한다. 사적인 글은 기존 Draft/Published/Private 정책을 적용하며 타인의 개인정보 및 회사 내부 정보는 공개 전 검토한다.
 - 목록: 제목, 카테고리, 작성일, 요약(있을 경우), 선택적 썸네일. 이미지 유무에 따라 자연스럽게 표시한다. 홈 최신 글 3~5개에도 동일한 규칙을 적용한다.
-- 긴 에세이, 일반 아티클, 사진 노트, 학습 기록, 짧은 노트를 지원한다. 표현 형식은 별도 카테고리나 필터가 아니며 지정은 선택이다.
+- 긴 에세이, 일반 아티클, 사진 노트, 학습 기록, 짧은 노트, Case Study를 지원한다. 표현 형식은 별도 카테고리나 필터가 아니며 지정은 선택이다.
 - 전시 기록은 전시명, 작가, 장소, 관람일, 기획 의도, 감상 및 이미지 출처를 선택적으로 기록한다. 사진 중심 기록도 Insight에 포함한다.
-- 상세: 제목, 날짜, 카테고리, 본문, 선택적 대표 이미지 및 목차, 관련 콘텐츠(P1).
+- 상세: 제목, 날짜, 카테고리, 본문, 선택적 대표 이미지 및 목차, 관련 콘텐츠(P1). Case Study는 관련 공개 프로젝트가 존재할 때 해당 프로젝트 링크를 제공한다. 문제·근거·설계·결과/한계를 유연하게 기록하고 미검증 결과를 명시한다.
 - 본문은 읽기 전용 폭을 유지하며 긴 글의 목차는 필요에 따라 제공한다.
 - 예상 읽기 시간은 표시할 경우 추정치로 제공한다.
 
 ### 5.4 About
 
 - 소개 카피 초안: 좋은 질문에서 시작하는 디자인을 지향합니다.
-- 프로필, 실제 이력 및 역할, 디자인 철학, 관심 분야, 연락처 및 SNS.
+- 프로필, 실제 이력 및 역할, 디자인 철학, 관심 분야, 연락처 및 SNS. 최신 경력 헵톤 주식회사(2025.10–재직 중), 이에스이, 캐어백; 학력·교육·수상·자격증 및 Skills & Tools 포함. AI-assisted Development는 바이브코딩, Supabase 연동, Vercel/Netlify 배포, 소셜 로그인 API 연동 경험으로 표기하며 독립 백엔드 개발 역량으로 과장하지 않는다. 전화번호와 내부 매출액은 공개하지 않는다.
 - 이력서 링크는 공개 가능한 실제 파일이 준비된 경우만 표시한다.
 - 연락은 이메일 링크를 기본으로 하며 주소 복사와 피드백은 권장 기능이다. 별도의 문의 폼은 MVP에 포함하지 않는다.
 
@@ -125,7 +127,8 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, About. Footer: 연락�
 | FR-10 | SEO/공유 | P0 | 공개 상세별 고유 URL, title, description, OG 설정 |
 | FR-11 | 상태 처리 | P0 | 빈 목록, 필터 결과 없음, 이미지 실패, 404 및 필요한 로딩/오류 상태 제공 |
 | FR-12 | Grid/List 전환 | P1 | 필터 유지하며 보기 변경 가능 |
-| FR-13 | 관련 콘텐츠 | P1 | 공개된 관련 콘텐츠로 이동 가능 |
+| FR-13 | 프로젝트–Case Study 연결 | P0 | 공개 프로젝트에서 관련 공개 Study 글로 이동 및 역방향 이동 가능; 0개이면 숨김; 비공개 링크·제목 노출 금지 |
+| FR-16 | 일반 관련 콘텐츠 | P1 | 공개된 관련 콘텐츠로 이동 가능 |
 | FR-14 | 분석 이벤트 | P1 | 주요 열람 및 CTA 이벤트 수집·검증 |
 | FR-15 | 통합 검색/다크모드/댓글/구독/다국어 | P2 | 별도 요구사항 정의 후 진행 |
 
@@ -150,9 +153,14 @@ P0: 출시 필수, P1: 출시 후 개선 가능, P2: 추후 검토.
 | published_at | 공개 시점 및 목록 정렬 | 공개 시 필수 |
 | status | draft / published / private | 필수 |
 | featured_order | 홈 대표 노출 순서 | 선택 |
-| related_ids[] | 관련 콘텐츠 | 선택 |
+| related_ids[] | 일반 관련 콘텐츠 | 선택 |
+| content_type | Journal: article / case_study (case_study는 Study만 허용) | 기본 article |
+| related_project_id | Journal Case Study의 관련 Works ID; 프로젝트 없이도 글 작성 가능 | 선택 |
+| project_status | 진행 중 / 완료 / 기타 확인된 상태 | Works 권장 |
 | project_period, role, contribution | 프로젝트 기간, 역할, 기여도 | Works 역할/기여도 필수, 기간 권장 |
 | exhibition_name, artist, venue, visited_at | 전시 메타데이터 | Journal 선택 |
+
+한 프로젝트에 여러 Case Study를 연결(1:N)한다. 공개 글만 관계를 노출하고 비공개 프로젝트의 제목·URL도 공개 글에 자동 노출하지 않는다. 독립 Study 글에는 관계가 없어도 된다.
 
 ### 공개 정책
 
@@ -200,6 +208,8 @@ Works 후보: 공공 관제 대시보드, 지도 기반 서비스 UX 개선, Hud
 ## 11. 의사결정 기록 및 미확정 사항
 
 ### 확정
+- Works는 Behance형 결과물 Showcase, Case Study는 Journal / Study에 통합한다. 양방향 연결을 제공하고 별도 Case Study 메뉴는 추가하지 않는다.
+- 정적 HTML/CSS/JS 프로토타입 v0.7은 GitHub 소스 관리용이며 실제 서비스 기술 스택·CMS·인증·호스팅은 미확정이다.
 - Archive를 Journal에 통합한다. 초기 MVP의 상위 메뉴는 Works / Journal / About이며 Archive는 필요 시 추후 재검토한다. 등꽃색은 Brand Accent로 유지한다.
 - Journal 분류: Reflection / Insight / Study. Life 제거, 칸새 활동 후기 Insight, 교육 프로그램 Study, 개인적 고찰 Reflection.
 - 서비스명 Leesy Blog, 메인 카피 Option B, Category Accent Colors Option E — Art Book.
