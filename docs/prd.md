@@ -1,8 +1,8 @@
 # Leesy Blog — Product Requirements Document
 
-- 버전: v0.3
+- 버전: v0.4
 - 작성일: 2026-12-15
-- 상태: 기획 초안 (메인 카피 및 Category Accent Colors 확정)
+- 상태: 기획 초안 (메인 카피 및 Category Accent Colors 및 Journal 분류 확정)
 - 관련 문서: [Design-system.md](./Design-system.md)
 
 ## 1. 제품 개요
@@ -59,10 +59,10 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 | 유형 | 기준 | 하위 카테고리 |
 |---|---|---|
 | Works | 내가 만든 것 — 결과물과 제작 과정 | UX/UI, Side Project, Creative |
-| Journal | 내가 생각한 것 — 글과 고찰 | Insight, Study, Life |
+| Journal | 내가 생각한 것 — 글과 고찰 | Reflection, Insight, Study |
 | Archive | 내가 발견한 것 — 관찰과 수집 | Exhibition, Visual, Inspiration |
 
-예: 전시 감상은 Archive, 전시 경험의 UX 분석은 Journal, 직접 제작한 전시도록은 Works로 분류한다. 하나의 콘텐츠는 하나의 기본 유형을 가지며 관련 콘텐츠를 통해 서로 연결한다.
+예: 전시 사진과 짧은 관람 기록은 Archive, 전시 경험에서 얻은 발견과 해석은 Journal의 Insight, 직접 제작한 전시도록은 Works로 분류한다. 하나의 콘텐츠는 하나의 기본 유형을 가지며 관련 콘텐츠를 통해 서로 연결한다.
 
 ## 5. 페이지 요구사항
 
@@ -92,7 +92,13 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 
 ### 5.3 Journal
 
-- 필터: All / Insight / Study / Life. 기본 최신 공개순.
+- 필터: All / Reflection / Insight / Study. 기본 최신 공개순. Life는 별도 카테고리로 두지 않는다.
+- 소개: 생각하고, 경험하고, 배우는 과정의 기록.
+- Reflection: 개인적이고 내밀한 고민, 감정, 관계, 직업적 정체성, 가치관을 정립해가는 과정. 답을 찾지 못한 질문도 기록한다.
+- Insight: 오프라인 경험, 강연, 워크숍, 전시회, 커뮤니티 활동 후기와 그 경험에서 얻은 발견·깨달음·아쉬움·반면교사. 칸새 만화 동아리 활동 전반 후기는 Insight로 분류한다.
+- Study: 성남 AI 캠프, AI 산업 이노베이션 등 교육 프로그램과 스터디, 실습, 학습 내용 및 적용 경험.
+- 분류 기준은 소재가 아니라 글의 주된 목적이다. 경험의 자료와 사진 보존은 Archive, 경험의 해석은 Insight, 의도적 학습은 Study, 내면과 가치관의 탐구는 Reflection, 직접 만든 결과물은 Works로 분류한다.
+- 세 카테고리는 모두 Journal의 동백색 계열을 유지한다. 사적인 글은 기존 Draft/Published/Private 정책을 적용하며 타인의 개인정보 및 회사 내부 정보는 공개 전 검토한다.
 - 목록: 제목, 카테고리, 작성일, 요약(있을 경우). 썸네일 없이도 완성된 레이아웃.
 - 상세: 제목, 날짜, 카테고리, 본문, 선택적 대표 이미지 및 목차, 관련 콘텐츠(P1).
 - 본문은 읽기 전용 폭을 유지하며 긴 글의 목차는 필요에 따라 제공한다.
@@ -120,7 +126,7 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 | FR-01 | 공통 탐색 | P0 | 모든 공개 페이지에서 홈과 주요 메뉴 접근 가능; 모바일 메뉴 열기·닫기 가능 |
 | FR-02 | 홈 큐레이션 | P0 | 실제 공개 콘텐츠만 표시; 카드 및 전체 보기 링크 정상 연결 |
 | FR-03 | Works 목록/상세 | P0 | 카테고리 선택 및 상세 열람 가능 |
-| FR-04 | Journal 목록/상세 | P0 | 카테고리 선택, 이미지 없는 글과 긴 글 열람 가능 |
+| FR-04 | Journal 목록/상세 | P0 | All / Reflection / Insight / Study 필터, 이미지 없는 글과 긴 글 열람 가능 |
 | FR-05 | Archive 목록/상세 | P0 | 카테고리 선택, 이미지 및 회고 열람 가능 |
 | FR-06 | About/Contact | P0 | 실제 소개 및 유효한 이메일 링크 제공 |
 | FR-07 | 콘텐츠 관리 | P0 | 운영자가 공통 구조로 작성·수정·공개 가능 |
@@ -205,6 +211,7 @@ Works 후보: 공공 관제 대시보드, 지도 기반 서비스 UX 개선, Hud
 ## 11. 의사결정 기록 및 미확정 사항
 
 ### 확정
+- Journal 분류: Reflection / Insight / Study. Life 제거, 칸새 활동 후기 Insight, 교육 프로그램 Study, 개인적 고찰 Reflection.
 - 서비스명 Leesy Blog, 메인 카피 Option B, Category Accent Colors Option E — Art Book.
 - 레퍼런스 방향: 일상의실천의 인덱스·레이아웃, 오이뮤의 제품·일러스트 색채.
 
