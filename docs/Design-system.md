@@ -1,6 +1,6 @@
 # Leesy Blog — Design System
 
-- 버전: v0.3
+- 버전: v0.4
 - 작성일: 2026-12-15
 - 상태: 브랜드 카피·카테고리 기본색 확정 / 세부 UI 가이드 제안
 - 관련 문서: [prd.md](./prd.md)
@@ -33,13 +33,13 @@ Observe. Think. Make.
 | text-secondary | `#595959` | 요약 및 보조 설명 |
 | text-muted | `#767676` | 날짜 및 메타데이터 (흰 배경 기준) |
 
-### 2.2 Category Accent Colors — Option E: Art Book (확정)
+### 2.2 Category & Brand Accent Colors — Option E: Art Book (확정)
 
 | 카테고리 | 컬러명 | HEX | 의미 |
 |---|---|---|---|
 | Works | 쪽빛 / Indigo Blue | `#405D8C` | 전문성, 구조, 설계 |
 | Journal | 동백색 / Camellia Red | `#C74740` | 질문, 사고, 표현 |
-| Archive | 등꽃색 / Wisteria | `#ADA0C5` | 관찰, 기억, 영감 |
+| Brand Accent | 등꽃색 / Wisteria | `#ADA0C5` | 관찰, 기억, 영감 |
 
 컬러는 오이뮤 제품의 색채 감각에서 영감을 받아 별도로 제안한 값이며, 오이뮤 공식 색상 규격이 아니다.
 
@@ -49,9 +49,9 @@ Observe. Think. Make.
 |---|---|---|---|---|
 | Works | `#E9EDF4` | `#8B9FBD` | `#405D8C` | `#30466A` |
 | Journal | `#F8EAE9` | `#E39A96` | `#C74740` | `#96332E` |
-| Archive | `#F1EDF5` | `#D2C9E0` | `#ADA0C5` | `#6D5B87` |
+| Brand Accent | `#F1EDF5` | `#D2C9E0` | `#ADA0C5` | `#6D5B87` |
 
-Surface: 선택 배경, 강조 면. Soft: 보조 그래픽. Base: 카테고리 식별 및 그래픽. Strong: 텍스트 링크, 활성 상태, 강조 텍스트.
+Surface: 선택 배경, 강조 면. Soft: 보조 그래픽. Base: 카테고리 식별 및 그래픽. 등꽃색은 특정 메뉴와 무관한 브랜드 보조색으로 사용한다. Strong: 텍스트 링크, 활성 상태, 강조 텍스트.
 
 ### 2.4 적용 규칙
 
@@ -119,7 +119,7 @@ WCAG 일반 텍스트 4.5:1, 큰 텍스트 및 필요한 UI 그래픽 3:1을 목
 - 브레이크포인트 제안: Mobile 0–767px, Tablet 768–1199px, Desktop 1200px 이상. 중간 너비에서 실제 콘텐츠 줄바꿈을 검증한다.
 - 페이지 컨테이너 최대 외곽 너비 1440px(마진 포함) 제안. 1440px 기준 내부 유효 폭 1312px. 넓은 화면에서는 중앙 정렬.
 - Desktop 대표 콘텐츠는 8:4 컬럼 분할, Tablet은 4:4 또는 전체 폭, Mobile은 4컬럼 전체 폭으로 배치한다.
-- Archive는 Desktop 3열, Tablet 2열, Mobile 2열을 기본 제안하며 긴 제목 또는 좁은 화면에서는 1열 허용.
+- Journal 사진 노트는 선택적 썸네일을 지원하고 좁은 화면에서 자연스럽게 축소한다. 별도 Archive 그리드는 MVP에서 제외한다.
 - 4px 미세 단위, 8px 기본 단위. 간격 토큰: 4, 8, 16, 24, 32, 48, 64, 80, 96, 120px.
 - 카드 Radius 0~4px, 기본 0px. 그림자 없음. 구분선 1px 기본.
 
@@ -128,7 +128,7 @@ WCAG 일반 텍스트 4.5:1, 큰 텍스트 및 필요한 UI 그래픽 3:1을 목
 ### Home
 
 ```text
-[Leesy Blog.]                 [Works Journal Archive About]
+[Leesy Blog.]                 [Works Journal About]
 ──────────────────────────────────────────────────────────
 Observe.
 Think.                          (선택적 작은 브랜드 그래픽)
@@ -142,21 +142,17 @@ Make.
 02 / Latest Journal                               View all
 [카테고리] [글 제목]                       [날짜] [화살표]
 ──────────────────────────────────────────────────────────
-03 / Recent Archive                               View all
-[기록 이미지]       [기록 이미지]       [기록 이미지]
-
 About & Contact
 ──────────────────────────────────────────────────────────
 Footer
 ```
 
-모바일에서는 Hero → Works → Journal → Archive → About → Footer 순서를 유지한다. 모든 메뉴와 CTA는 터치만으로 이용 가능해야 한다.
+모바일에서는 Hero → Works → Journal → About → Footer 순서를 유지한다. 모든 메뉴와 CTA는 터치만으로 이용 가능해야 한다.
 
 ### Index / Detail
 
 - Works: 이미지 그리드 기본, 리스트 전환 P1. 카드 내 이미지·제목·메타데이터의 정보 위계를 유지한다.
-- Journal: 제목과 요약 중심 리스트, 이미지가 없어도 빈 공간을 남기지 않는다.
-- Archive: 시각적 인덱스, 짧은 제목과 날짜, 출처를 포함한 상세 기록.
+- Journal: Reflection / Insight / Study 필터, 제목과 요약 중심 리스트, 선택적 이미지 썸네일 및 사진 노트. 이미지가 없어도 빈 공간을 남기지 않는다. 세 카테고리는 모두 동백색 계열을 사용한다.
 - 상세 공통: 상단 제목 및 메타데이터, 콘텐츠 본문, 목록 복귀 및 다음 탐색. 관련 콘텐츠는 P1.
 - About: 텍스트 중심 소개, 이력은 시간순 목록, 연락 링크는 쉽게 발견 가능하도록 배치.
 
@@ -169,7 +165,7 @@ Footer
 | Section Header | 번호, 제목, 전체 보기 링크 | 카테고리 컬러는 작은 마커 또는 Strong 텍스트 |
 | Project Card | 이미지, 제목, 분류, 연도 | hover/focus, 이미지 실패; 전체 카드 하나의 상세 링크 |
 | Journal Row | 카테고리, 제목, 요약/날짜, 화살표 | hover/focus, 긴 제목/이미지 없음 지원 |
-| Archive Card | 이미지, 제목, 메타데이터 | hover/focus, 이미지 없음 또는 실패 시 대체 표시 |
+| Journal Photo Note | 선택적 이미지, 제목, 요약, 메타데이터 | Journal Row의 변형; 이미지 실패 시 대체 표시 |
 | Category Filter | All 및 카테고리 선택 | default, selected, hover, focus; 색 외에 선택 표시 및 접근 가능한 상태명 |
 | View Switch | Grid/List (P1) | selected/unselected, 접근 가능한 이름 |
 | Text Link / CTA | 동작명, 선택적 화살표 | default, hover, focus, visited(필요 시); 링크와 버튼 역할 구분 |
@@ -187,11 +183,11 @@ Footer
 | 메인 대표 Works | 16:9 | 핵심 UI 잘림 방지, 필요 시 contain |
 | Works 인덱스 | 4:3 | 통일된 외곽 비율, 실제 작업물 중심 |
 | Journal | 선택적 16:9 | 이미지 없이도 게시 가능 |
-| Archive 인덱스 | 4:3 기본 / 모바일 1:1 선택 | 작품 훼손 방지, 초점 위치 또는 contain 지정 |
+| Journal 사진 노트 | 4:3 기본 / 모바일 1:1 선택 | 작품 훼손 방지, 초점 위치 또는 contain 지정 |
 | 상세 이미지 | 원본 비율 우선 | 확대 필요 시 별도 접근 가능한 기능 검토 |
 | OG 이미지 | 1200×630px 제안 | 제목·카테고리·브랜드 요소 중심 |
 
-- 기본 썸네일 모티프 후보: Works — 격자/사각형(구조), Journal — 겹친 원(질문과 연결), Archive — 꽃 형태(발견과 축적). 확정되지 않은 조형이다.
+- 기본 썸네일 모티프 후보: Works — 격자/사각형(구조), Journal — 겹친 원(질문과 연결), Brand Accent — 꽃 형태(발견과 축적). 확정되지 않은 조형이다.
 - 일러스트와 포스터는 단색 면과 단순 조형 위주. 종이 질감이나 인쇄 질감은 콘텐츠 이미지 안에서 제한적으로 사용한다.
 - 작품 출처, 작가명, 사용 허가를 관리한다. 이미지 alt는 의미를 전달하고 순수 장식에는 빈 alt를 사용한다.
 - WebP/AVIF 및 responsive srcset/sizes 또는 동등한 최적화 사용, 이미지 비율 예약, 첫 화면 주요 이미지는 불필요한 지연 로딩 금지.
@@ -228,10 +224,10 @@ Footer
   --color-journal-surface: #F8EAE9;
   --color-journal-soft: #E39A96;
   --color-journal-strong: #96332E;
-  --color-archive: #ADA0C5;
-  --color-archive-surface: #F1EDF5;
-  --color-archive-soft: #D2C9E0;
-  --color-archive-strong: #6D5B87;
+  --color-brand: #ADA0C5;
+  --color-brand-surface: #F1EDF5;
+  --color-brand-soft: #D2C9E0;
+  --color-brand-strong: #6D5B87;
   --font-body: 'Pretendard', system-ui, sans-serif;
   --font-display: 'Inter', 'Pretendard', system-ui, sans-serif;
   --font-index: 'IBM Plex Mono', monospace;
@@ -331,7 +327,7 @@ Variables 컬렉션은 Primitive와 Semantic으로 나누고 CSS 토큰과 일�
 
 ## 12. Decision Log
 
-- 확정: Observe. Think. Make. / Art Book 기본색 3종.
+- 확정: Observe. Think. Make. / Art Book 기본색 3종. Archive는 Journal로 통합하고 등꽃색은 Brand Accent로 유지한다. 초기 GNB는 Works / Journal / About.
 - 유지: 흑백 베이스, Editorial Index, 일상의실천 레이아웃, 오이뮤 제품 색채, Pretendard/Inter/IBM Plex Mono 방향.
 - 제안: Extended Colors, 구체적 breakpoint, 최대 폭 해석, 그래픽 모티프, 상세 컴포넌트 상태, 토큰 네이밍, Figma 페이지 구조.
 - 미검증: 실제 서체 렌더링, 모든 UI 상태의 대비, 실제 기기 반응형, 이미지 크롭, 성능. 디자인 및 개발 단계에서 검증한다.
