@@ -1,6 +1,6 @@
 # Leesy Blog — Product Requirements Document
 
-- 버전: v0.4
+- 버전: v0.5
 - 작성일: 2026-12-15
 - 상태: 기획 초안 (메인 카피 및 Category Accent Colors 및 Journal 분류 확정)
 - 관련 문서: [Design-system.md](./Design-system.md)
@@ -25,7 +25,7 @@ Leesy Blog는 UX/UI 디자이너의 전문성과 개인 창작, 일상에 대한
 | 지속 가능한 운영 | 매 게시물마다 페이지 코드를 수정하지 않고 공통 콘텐츠 구조로 등록 가능 |
 | 관계 형성 | 방문자가 연락처 및 이력에 쉽게 접근 가능 |
 
-핵심 CTA는 프로젝트 상세 열람이다. 연락과 아티클·아카이브 열람은 보조 목표다. 초기에는 트래픽 규모에 대한 근거가 없으므로 정량 전환율 목표는 설정하지 않는다.
+핵심 CTA는 프로젝트 상세 열람이다. 연락과 아티클 열람은 보조 목표다. 초기에는 트래픽 규모에 대한 근거가 없으므로 정량 전환율 목표는 설정하지 않는다.
 
 ## 3. 타깃 및 사용자 시나리오
 
@@ -33,7 +33,7 @@ Leesy Blog는 UX/UI 디자이너의 전문성과 개인 창작, 일상에 대한
 |---|---|---|
 | 채용 담당자 | 역할, 기여도, 문제 해결 역량 확인 | Home → Works 상세 → About → Contact |
 | 디자이너·실무자·학생 | 디자인 인사이트와 학습 과정 탐색 | Journal → 글 상세 → 관련 Works/Journal |
-| 크리에이터·일반 방문자 | 취향, 전시 및 창작물 탐색 | Archive → 기록 상세 → 관련 콘텐츠/SNS |
+| 크리에이터·일반 방문자 | 취향, 전시 및 창작물 탐색 | Journal → Insight 상세 → 관련 콘텐츠/SNS |
 | 운영자 | 작업 및 글을 꾸준히 관리 | 인증된 관리 방식 → 작성·수정 → 미리보기/공개 |
 
 일반 방문자는 로그인 없이 공개 콘텐츠를 열람한다. 운영자만 콘텐츠를 등록·수정할 수 있도록 한다. 구체적인 CMS와 인증 방식은 미정이다.
@@ -47,22 +47,19 @@ Leesy Blog는 UX/UI 디자이너의 전문성과 개인 창작, 일상에 대한
 | Work Detail | `/works/[slug]` | 프로젝트 맥락과 기여도 전달 |
 | Journal | `/journal` | 글 중심 탐색 |
 | Journal Detail | `/journal/[slug]` | 아티클 읽기 |
-| Archive | `/archive` | 시각적 기록 탐색 |
-| Archive Detail | `/archive/[slug]` | 기록 및 감상 열람 |
 | About | `/about` | 소개, 이력, 철학, 연락 |
 | Not Found | 404 | 잘못된 주소 및 삭제된 콘텐츠 안내 |
 
-GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer: 연락처, 실제 보유 SNS 링크, 저작권, 필요 시 상단 이동.
+GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, About. Footer: 연락처, 실제 보유 SNS 링크, 저작권, 필요 시 상단 이동.
 
 ### 4.1 콘텐츠 분류
 
 | 유형 | 기준 | 하위 카테고리 |
 |---|---|---|
 | Works | 내가 만든 것 — 결과물과 제작 과정 | UX/UI, Side Project, Creative |
-| Journal | 내가 생각한 것 — 글과 고찰 | Reflection, Insight, Study |
-| Archive | 내가 발견한 것 — 관찰과 수집 | Exhibition, Visual, Inspiration |
+| Journal | 내가 경험하고 생각하고 배운 것 — 글·사진·짧은 기록 | Reflection, Insight, Study |
 
-예: 전시 사진과 짧은 관람 기록은 Archive, 전시 경험에서 얻은 발견과 해석은 Journal의 Insight, 직접 제작한 전시도록은 Works로 분류한다. 하나의 콘텐츠는 하나의 기본 유형을 가지며 관련 콘텐츠를 통해 서로 연결한다.
+예: 전시 사진과 짧은 관람 기록 및 경험의 해석은 Journal의 Insight, 직접 제작한 전시도록은 Works로 분류한다. 하나의 경험을 중복 작성하지 않아도 된다. Archive는 초기 MVP에서 제외하고 필요성이 확인될 때 재검토한다.
 
 ## 5. 페이지 요구사항
 
@@ -74,9 +71,8 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 | 2 | Hero | 확정 카피, 서브 카피, Explore Works 링크 |
 | 3 | Selected Works | 운영자가 선별한 프로젝트 3개, 제목·분류·썸네일, 전체 보기 |
 | 4 | Latest Journal | 최신 공개 글 3~5개, 카테고리·제목·날짜, 전체 보기 |
-| 5 | Recent Archive | 최근 공개 기록 3~4개, 이미지·제목·날짜, 전체 보기 |
-| 6 | About & Contact | 짧은 소개, About 및 실제 연락 링크 |
-| 7 | Footer | 연락처·SNS·저작권 |
+| 5 | About & Contact | 짧은 소개, About 및 실제 연락 링크 |
+| 6 | Footer | 연락처·SNS·저작권 |
 
 대표 프로젝트는 비대칭 그리드로 강조하되 모바일에서는 읽기 순서를 유지한다. Hero의 CTA는 Works 목록으로 연결하고 대표 프로젝트 카드는 상세로 직접 연결한다. 게시물이 부족하면 실제 공개 게시물만 표시하며 가짜 콘텐츠를 공개하지 않는다.
 
@@ -97,22 +93,16 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 - Reflection: 개인적이고 내밀한 고민, 감정, 관계, 직업적 정체성, 가치관을 정립해가는 과정. 답을 찾지 못한 질문도 기록한다.
 - Insight: 오프라인 경험, 강연, 워크숍, 전시회, 커뮤니티 활동 후기와 그 경험에서 얻은 발견·깨달음·아쉬움·반면교사. 칸새 만화 동아리 활동 전반 후기는 Insight로 분류한다.
 - Study: 성남 AI 캠프, AI 산업 이노베이션 등 교육 프로그램과 스터디, 실습, 학습 내용 및 적용 경험.
-- 분류 기준은 소재가 아니라 글의 주된 목적이다. 경험의 자료와 사진 보존은 Archive, 경험의 해석은 Insight, 의도적 학습은 Study, 내면과 가치관의 탐구는 Reflection, 직접 만든 결과물은 Works로 분류한다.
+- 분류 기준은 소재가 아니라 글의 주된 목적이다. 경험의 사진·자료·짧은 기록과 해석은 Insight, 의도적 학습은 Study, 내면과 가치관의 탐구는 Reflection, 직접 만든 결과물은 Works로 분류한다.
 - 세 카테고리는 모두 Journal의 동백색 계열을 유지한다. 사적인 글은 기존 Draft/Published/Private 정책을 적용하며 타인의 개인정보 및 회사 내부 정보는 공개 전 검토한다.
-- 목록: 제목, 카테고리, 작성일, 요약(있을 경우). 썸네일 없이도 완성된 레이아웃.
+- 목록: 제목, 카테고리, 작성일, 요약(있을 경우), 선택적 썸네일. 이미지 유무에 따라 자연스럽게 표시한다. 홈 최신 글 3~5개에도 동일한 규칙을 적용한다.
+- 긴 에세이, 일반 아티클, 사진 노트, 학습 기록, 짧은 노트를 지원한다. 표현 형식은 별도 카테고리나 필터가 아니며 지정은 선택이다.
+- 전시 기록은 전시명, 작가, 장소, 관람일, 기획 의도, 감상 및 이미지 출처를 선택적으로 기록한다. 사진 중심 기록도 Insight에 포함한다.
 - 상세: 제목, 날짜, 카테고리, 본문, 선택적 대표 이미지 및 목차, 관련 콘텐츠(P1).
 - 본문은 읽기 전용 폭을 유지하며 긴 글의 목차는 필요에 따라 제공한다.
 - 예상 읽기 시간은 표시할 경우 추정치로 제공한다.
 
-### 5.4 Archive
-
-- 필터: All / Exhibition / Visual / Inspiration. 기본 최신 공개순.
-- 목록: 이미지 중심 인덱스, 제목, 카테고리, 날짜.
-- 상세: 제목, 이미지(들), 짧은 설명 또는 긴 회고, 출처/크레딧.
-- 전시 기록은 전시명, 작가, 장소, 관람일, 기획 의도, 인상 깊은 작품, 감상을 선택적으로 기록한다.
-- 텍스트만 있거나 이미지가 없는 기록도 등록 가능하며 적절한 대체 레이아웃을 사용한다.
-
-### 5.5 About
+### 5.4 About
 
 - 소개 카피 초안: 좋은 질문에서 시작하는 디자인을 지향합니다.
 - 프로필, 실제 이력 및 역할, 디자인 철학, 관심 분야, 연락처 및 SNS.
@@ -127,7 +117,7 @@ GNB: Leesy Blog 워드마크(홈 링크), Works, Journal, Archive, About. Footer
 | FR-02 | 홈 큐레이션 | P0 | 실제 공개 콘텐츠만 표시; 카드 및 전체 보기 링크 정상 연결 |
 | FR-03 | Works 목록/상세 | P0 | 카테고리 선택 및 상세 열람 가능 |
 | FR-04 | Journal 목록/상세 | P0 | All / Reflection / Insight / Study 필터, 이미지 없는 글과 긴 글 열람 가능 |
-| FR-05 | Archive 목록/상세 | P0 | 카테고리 선택, 이미지 및 회고 열람 가능 |
+| FR-05 | Journal 사진·짧은 기록 지원 | P0 | Insight에서 이미지 중심 기록과 짧은 감상 열람 가능; 별도 Archive 메뉴 없음 |
 | FR-06 | About/Contact | P0 | 실제 소개 및 유효한 이메일 링크 제공 |
 | FR-07 | 콘텐츠 관리 | P0 | 운영자가 공통 구조로 작성·수정·공개 가능 |
 | FR-08 | 공개 범위 | P0 | Draft/Private가 공개 목록·직접 URL·피드·검색 인덱스에 노출되지 않음 |
@@ -148,12 +138,12 @@ P0: 출시 필수, P1: 출시 후 개선 가능, P2: 추후 검토.
 | 필드 | 설명 | 필수 여부 |
 |---|---|---|
 | id, slug | 고유 식별자, 안정적인 URL | 필수 |
-| type | works / journal / archive | 필수 |
+| type | works / journal | 필수 |
 | category | 유형별 허용 카테고리 | 필수 |
 | title | 제목 | 필수 |
 | summary | 목록 및 공유 설명 | Works 필수, 기타 선택 |
-| body | 본문 및 구조화된 콘텐츠 | Works/Journal 필수, Archive 선택 |
-| cover | 대표 이미지 참조 | Works 필수, Journal/Archive 선택 |
+| body | 본문 및 구조화된 콘텐츠 | Works 필수, Journal은 텍스트 또는 이미지와 설명 중 하나 이상 |
+| cover | 대표 이미지 참조 | Works 필수, Journal 선택 |
 | media[] | 이미지, alt, caption, credit, 권리 정보 | 이미지 사용 시 해당 정보 관리 |
 | tags[] | 관련 태그 | 선택 |
 | created_at, updated_at | 작성/수정일 | 필수 |
@@ -162,7 +152,7 @@ P0: 출시 필수, P1: 출시 후 개선 가능, P2: 추후 검토.
 | featured_order | 홈 대표 노출 순서 | 선택 |
 | related_ids[] | 관련 콘텐츠 | 선택 |
 | project_period, role, contribution | 프로젝트 기간, 역할, 기여도 | Works 역할/기여도 필수, 기간 권장 |
-| exhibition_name, artist, venue, visited_at | 전시 메타데이터 | Archive 선택 |
+| exhibition_name, artist, venue, visited_at | 전시 메타데이터 | Journal 선택 |
 
 ### 공개 정책
 
@@ -177,7 +167,6 @@ P0: 출시 필수, P1: 출시 후 개선 가능, P2: 추후 검토.
 |---|---|---|
 | view_project | 공개 프로젝트 상세 진입 | content_id, category |
 | view_article | 공개 Journal 상세 진입 | content_id, category |
-| view_archive | 공개 Archive 상세 진입 | content_id, category |
 | filter_content | 필터 변경 | type, category |
 | click_related_content | 관련 콘텐츠 링크 클릭 | source_id, target_id |
 | click_contact | 이메일 링크 클릭 또는 복사 | action, placement |
@@ -197,7 +186,7 @@ P0: 출시 필수, P1: 출시 후 개선 가능, P2: 추후 검토.
 
 ## 10. 초기 콘텐츠 및 실행 순서
 
-초기 목표: Works 3개, Journal 3개, Archive 3개. 개수보다 실제 공개 가능성과 완성도를 우선한다.
+초기 목표: Works 3개, Journal 3개 (사진 노트 포함 가능). 개수보다 실제 공개 가능성과 완성도를 우선한다.
 
 Works 후보: 공공 관제 대시보드, 지도 기반 서비스 UX 개선, Huddling Club, Remind Of, 유정풍경. 이 중 3개를 선별한다. 회사 작업은 공개 허가와 비식별화 범위를 확인한다. 진행 중인 개인 프로젝트는 상태를 명시한다.
 
@@ -211,12 +200,13 @@ Works 후보: 공공 관제 대시보드, 지도 기반 서비스 UX 개선, Hud
 ## 11. 의사결정 기록 및 미확정 사항
 
 ### 확정
+- Archive를 Journal에 통합한다. 초기 MVP의 상위 메뉴는 Works / Journal / About이며 Archive는 필요 시 추후 재검토한다. 등꽃색은 Brand Accent로 유지한다.
 - Journal 분류: Reflection / Insight / Study. Life 제거, 칸새 활동 후기 Insight, 교육 프로그램 Study, 개인적 고찰 Reflection.
 - 서비스명 Leesy Blog, 메인 카피 Option B, Category Accent Colors Option E — Art Book.
 - 레퍼런스 방향: 일상의실천의 인덱스·레이아웃, 오이뮤의 제품·일러스트 색채.
 
 ### 기존 기획 유지 / 검토 대상
-- Works / Journal / Archive / About 구조, 영문 메뉴와 한글 본문, 프로젝트 우선 홈, 라이트 모드, 워드마크 중심.
+- Works / Journal / About 구조, 영문 메뉴와 한글 본문, 프로젝트 우선 홈, 라이트 모드, 워드마크 중심.
 - 타이포그래피, 반응형 그리드, 보조 컬러는 디자인 문서 참조.
 
 ### 미확정
