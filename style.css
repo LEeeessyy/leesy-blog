@@ -6,4 +6,29 @@
 .journal-thumb{max-width:180px;margin-bottom:12px}.journal-thumb .cover{aspect-ratio:4/3}.journal-row:hover .journal-thumb svg{transform:scale(1.03)}@media(max-width:767px){.journal-thumb{max-width:140px}}
 
 /* Project showcase and linked editorial articles */
+.title-cover {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 13px;
+  padding: clamp(16px, 4vw, 40px);
+  background: var(--works-strong);
+  color: var(--paper);
+  font-size: clamp(20px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 550;
+}
+
+.bodycopy blockquote {
+  margin: 0 0 20px;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--journal);
+  color: var(--secondary);
+}
+
+.bodycopy blockquote p {
+  margin: 0;
+}
+
 .project-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:32px 0}.project-meta dt{font-size:12px;text-transform:uppercase;color:var(--secondary)}.project-meta dd{margin:6px 0 0;overflow-wrap:anywhere}.showcase-figure{margin:32px 0}.showcase-figure .cover{margin:0}.showcase-figure figcaption{font-size:13px;color:var(--secondary);margin-top:8px}.related-studies{border-top:1px solid var(--ink);margin:64px 0;padding-top:28px}.related-studies h2{font-size:clamp(26px,3vw,36px);font-weight:500}.related-studies .eyebrow{color:#96332E}.project-reference{display:inline-block;margin:0 0 20px;color:#30466A}.showcase .bodycopy{margin-bottom:40px}@media(max-width:767px){.project-meta{grid-template-columns:1fr;gap:12px}.related-studies{margin:40px 0}}
